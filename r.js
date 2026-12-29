@@ -1,9 +1,10 @@
 // reporter.js — served from the user's own machine, loaded by the TizenTube
 // Cobalt app through the URL slot that normally points at jsDelivr.
 //
-// Because the app's own userscript loader is replaced by this file, this file
-// loads the TizenTube userscript itself first (fetch + eval, which the page CSP
-// allows via 'unsafe-eval'), then runs the focus reporter.
+// v2: reporter only. The TizenTube userscript is deliberately NOT loaded here:
+// its fetch/XHR hook rewrites every request to http://localhost:8099, which
+// only exists in the Tizen/webOS builds, so loading it on this APK kills all
+// network access in the page.
 //
 // Lines it emits, one per console.log, greppable by tag:
 //   TT_BOOT                      always, before anything else
@@ -95,5 +96,4 @@
 
   log('TT_BOOT');
   document.addEventListener('focusin', onFocus, true);
-  loadUserScript();
 })();
